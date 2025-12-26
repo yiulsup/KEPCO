@@ -1,0 +1,17 @@
+[Unit]
+Description=KEPCO Device Python Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/soo/Work/KEPCO
+ExecStart=/usr/bin/python3 /home/soo/Work/KEPCO/device.py
+Restart=always
+RestartSec=3
+User=soo
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+
